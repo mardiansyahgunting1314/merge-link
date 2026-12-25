@@ -1,79 +1,64 @@
-# Merge Link
+# merge-link
 
-A Python-based utility to generate TREEO Cloud URLs for forestry plots based on their Plot IDs from CSV files.
+A command-line Python tool that reads a CSV of forestry plots and adds a TREEO Cloud link for each plot ID. Program messages are in Indonesian.
 
-## Overview
+## Features
 
-This project provides a script to process CSV data containing forestry plot information. It extracts the `Plot ID` and generates a direct link to the TREEO Cloud platform for each plot, appending these links to a new output CSV file.
+- Adds a `Generated URL` column and writes a new CSV
+- Configurable ID column
+- Keeps values as text, so leading zeros are preserved
+- Gives a clear error if the column is missing
+- Refuses to overwrite the input file
 
 ## Requirements
 
-- Python 3.x
-- `pandas` library
+- Python 3.9 or later
+- `pandas`
 
-## Setup
+## Installation
 
-1. **Clone the repository:**
-   ```bash
-   git clone <repository-url>
-   cd merge-link
-   ```
-
-2. **Set up a virtual environment (recommended):**
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   ```
-
-3. **Install dependencies:**
-   ```bash
-   pip install pandas
-   ```
+```bash
+git clone https://github.com/mardiansyahgunting1314/merge-link.git
+cd merge-link
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
 
 ## Usage
 
-The main script is `main.py`. Currently, it is configured to process `obel_plots.csv`.
+Try it with the included sample file:
 
-1. Place your input CSV file (e.g., `obel_plots.csv`) in the root directory.
-2. Run the script:
-   ```bash
-   python main.py
-   ```
-3. The script will generate a new file named `obel_treeo_plot_urls.csv` containing the original data plus a `Generated URL` column.
-
-## Scripts
-
-- `main.py`: The entry point script that performs CSV processing and URL generation.
-
-## Project Structure
-
-```text
-merge-link/
-├── .venv/                      # Python virtual environment
-├── delight_plots.csv           # Input data for Delight plots
-├── delight_treeo_plot_urls.csv # Generated output for Delight plots
-├── main.py                     # Main execution script
-├── obel_plots.csv              # Input data for Obel plots
-├── obel_treeo_plot_urls.csv    # Generated output for Obel plots
-└── README.md                   # Project documentation
+```bash
+python main.py sample_plots.csv plot_urls.csv
+python main.py plots.csv plot_urls.csv --column "ID"
 ```
 
-## Environment Variables
+| Argument | Description | Default |
+| --- | --- | --- |
+| `input` | CSV file to read | required |
+| `output` | CSV file to write; overwritten if it exists | required |
+| `--column` | Column holding the plot ID | `Plot ID` |
 
-No environment variables are currently required.
+The URL pattern is the `BASE_URL` constant in `main.py`. The first five result rows are printed as a preview.
 
 ## Tests
 
-No automated tests are currently implemented.
-- [TODO] Add unit tests for URL generation logic.
+```bash
+python -m unittest discover -s tests
+```
 
-## TODOs
+## Project structure
 
-- [ ] Parameterize `main.py` to accept input/output filenames as arguments.
-- [ ] Add support for processing multiple files in a batch.
-- [ ] Implement error handling for missing 'Plot ID' columns.
-- [ ] Add a `requirements.txt` file for easier dependency management.
+```text
+main.py            # PlotUrlGenerator and the CLI
+sample_plots.csv   # example input with placeholder IDs
+tests/             # unit tests
+requirements.txt
+```
 
-## License
+## Limitations
 
-[TODO: Add License Information]
+- One file per run.
+- A row with a blank ID gets a blank URL.
+- IDs are inserted into the URL as they are, without URL encoding.
